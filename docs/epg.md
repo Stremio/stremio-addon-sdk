@@ -91,7 +91,7 @@ Return [Meta Preview objects](./api/responses/meta.md#meta-preview-object):
 
 `GET /catalog/tv/channels/date=2026-09-12.json`
 
-`date` is a **UTC** calendar day (`YYYY-MM-DD`). Return `{ metasDetailed }` — full [Meta objects](./api/responses/meta.md) including that day's programmes:
+`date` is a **UTC** calendar day (`YYYY-MM-DD`). Return `{ metasDetailed, metas }` — full [Meta objects](./api/responses/meta.md) including that day's programmes, and `metas` (channel previews) for backwards compatibility with older clients lacking EPG support:
 
 ```javascript
 {
@@ -108,6 +108,16 @@ Return [Meta Preview objects](./api/responses/meta.md#meta-preview-object):
             },
             videos: [ /* programmes overlapping that UTC day */ ]
         }
+    ],
+    metas: [
+        {
+            id: 'exampletv:news',
+            type: 'tv',
+            name: 'Example News',
+            poster: 'https://example.com/news.png',
+            posterShape: 'square',
+            behaviorHints: { isLive: true }
+        }
     ]
 }
 ```
@@ -121,7 +131,7 @@ program.startTime < dateT23:59:59.999Z
 
 A local day in the user's timezone may span two UTC dates; Stremio will request each overlapping UTC date and merge the rows. Returning extra programmes is fine — the client drops anything outside the visible day. Returning **no** `startTime` / `endTime` means the video is not a programme and will not appear on the grid.
 
-Stremio keeps requesting pages while they come back non-empty, advancing `skip` by the number of channels received so far for that date. End pagination by returning an empty `metasDetailed` array; a short page is not treated as the last one. Discover uses pages of 100 channels, but the guide does not enforce a page size.
+Stremio keeps requesting pages while they come back non-empty, advancing `skip` by the number of channels received so far for that date. End pagination by returning an empty `metasDetailed` / `metas` array; a short page is not treated as the last one. Discover uses pages of 100 channels, but the guide does not enforce a page size.
 
 ## Meta
 
@@ -212,7 +222,7 @@ Stremio also refreshes in the background: the guide grid every 15 minutes while 
 - [ ] `types` includes `tv`
 - [ ] catalog extra includes `{ name: "date" }`
 - [ ] `behaviorHints.epgProvider` is `true` **only** when a schedule exists
-- [ ] guide requests (`extra.date`) return `{ metasDetailed }`
+- [ ] guide requests (`extra.date`) return `{ metasDetailed, metas }`
 - [ ] other catalog requests return `{ metas }`
 - [ ] each programme has `startTime` and `endTime`
 - [ ] `meta.behaviorHints.hasScheduledVideos` is `true` on guide rows
