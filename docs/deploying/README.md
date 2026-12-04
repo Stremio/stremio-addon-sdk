@@ -19,8 +19,6 @@ Stremio addons are deployed just like regular nodejs apps, so follow the nodejs 
 
 If you've built a great addon, and need help with hosting your addon, you are welcome to contact us at [addons@stremio.com](addons@stremio.com)
 
-**NOTE:** we used to recommend now.sh, but after getting reports from multiple developers of now.sh suspending accounts without good reason, we no longer recommend it
-
 ### Publishing to Stremio
 
 If you want your addon to appear in the list of Community addons in Stremio, check out [publishToCentral](../README.md#publishtocentralurl)
@@ -31,4 +29,4 @@ If you are not using the Addon SDK to create your addon, you can publish your ad
 
 - [Deploying to Beamup](./beamup.md)
 - [Deploying to Glitch.com with CloudFlare](./glitch.md)
-- [Deploying to Now.sh with CloudFlare](./now.md) - note that deploying to now.sh is no longer recommended, but this guide includes useful information applicable for other serverless platforms
+- [Deploying to a Node.js serverless host](./serverless.md)
