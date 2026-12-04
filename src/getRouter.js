@@ -4,6 +4,18 @@ const cors = require('cors')
 
 const warned = {}
 
+const alternateStreamUrlFields = [
+	'ytId', 'infoHash', 'nzbUrl', 'playerFrameUrl', 'externalUrl', 'androidTvUrl', 'tizenUrl', 'webosUrl'
+]
+const alternateStreamListFields = ['nzbUrls', 'rarUrls', 'zipUrls', '7zipUrls', 'tgzUrls', 'tarUrls']
+
+function hasEmptyStreamUrl(stream) {
+	if (!stream || typeof stream.url !== 'string' || stream.url.trim()) return false
+
+	return !alternateStreamUrlFields.some(field => typeof stream[field] === 'string' && stream[field].trim())
+		&& !alternateStreamListFields.some(field => Array.isArray(stream[field]) && stream[field].length > 0)
+}
+
 function getRouter({ manifest , get }) {
 	const router = new Router()
 
@@ -93,6 +105,11 @@ function getRouter({ manifest , get }) {
 				}
 
 				res.setHeader('Content-Type', 'application/json; charset=utf-8')
+
+				if (!warned.emptyUrl && resource === 'stream' && Array.isArray(resp.streams) && resp.streams.some(hasEmptyStreamUrl)) {
+					warned.emptyUrl = true
+					console.warn('stream.url is empty and no alternate stream source is set')
+				}
 
 				if (!warned.filename && resource === 'stream' && ((resp || {}).streams || []).length)
 					if (resp.streams.find(stream => stream && stream.url && !(stream.behaviorHints || {}).filename)) {
