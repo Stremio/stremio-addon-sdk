@@ -1,5 +1,7 @@
 # Deploying to Glitch with CloudFlare
 
+Glitch ended project hosting in July 2025. To host an addon directly on Fly.io, use the [Fly.io deployment guide](./fly.md).
+
 The plan:
 - deploy your node.js addon to [Glitch.com](https://glitch.com)
 - create a free domain (for 12 months) on [my.ga](https://my.ga)
