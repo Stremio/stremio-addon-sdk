@@ -250,6 +250,36 @@ tape('error responses are not cached', function(t) {
 	})
 })
 
+tape('an empty stream URL without a fallback is reported once', async function(t) {
+	const streams = {
+		message: [{ description: 'No stream available' }],
+		youtube: [{ url: '', ytId: 'example' }],
+		archive: [{ url: '', zipUrls: [{ url: 'https://example.com/video.zip' }] }],
+		empty: [{ url: '', description: 'Missing URL' }]
+	}
+	const addon = new addonBuilder(manifest)
+		.defineCatalogHandler(() => ({ metas: [] }))
+		.defineStreamHandler(({ id }) => ({ streams: streams[id] }))
+	const { server } = await serveHTTP(addon.getInterface(), { port: 0 })
+	const warnings = []
+	const originalWarn = console.warn
+	console.warn = message => warnings.push(message)
+	try {
+		for (const id of ['message', 'youtube', 'archive', 'empty', 'empty']) {
+			const response = await request(server).get(`/stream/movie/${id}.json`).expect(200)
+			t.deepEqual(response.body.streams, streams[id], 'stream response is preserved')
+			t.equal(warnings.length, id === 'empty' ? 1 : 0, 'only the empty URL without a fallback is reported')
+		}
+		t.equal(warnings[0], 'stream.url is empty and no alternate stream source is set', 'warning identifies the empty URL')
+	} catch (error) {
+		t.error(error)
+	} finally {
+		console.warn = originalWarn
+		server.close()
+		t.end()
+	}
+})
+
 tape('serve a directory given without a leading slash', function (t) {
 	var addon = new addonBuilder(manifest)
 		.defineCatalogHandler(() => Promise.resolve())
