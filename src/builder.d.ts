@@ -5,12 +5,14 @@ import {
     MetaDetail, 
     Stream, 
     Subtitle, 
+    Skip,
     AddonCatalog, 
     DefaultConfig,
     CatalogHandlerArgs,
     MetaHandlerArgs,
     StreamHandlerArgs,
     SubtitlesHandlerArgs,
+    SkipsHandlerArgs,
     AddonCatalogHandlerArgs,
     PlayerHandlerArgs,
     LibraryHandlerArgs,
@@ -68,6 +70,15 @@ declare class addonBuilder {
      */
     defineSubtitlesHandler<Config = DefaultConfig>(
         handler: (args: SubtitlesHandlerArgs<Config>) => Promise<{ subtitles: Subtitle[] } & Cache>,
+    ): this;
+
+    /**
+     * Handles skips requests (recap, intro and outro segments of a video).
+     *
+     * Docs: https://github.com/Stremio/stremio-addon-sdk/blob/master/docs/api/requests/defineSkipsHandler.md
+     */
+    defineSkipsHandler<Config = DefaultConfig>(
+        handler: (args: SkipsHandlerArgs<Config>) => Promise<{ skips: Skip[] } & Cache>,
     ): this;
 
     /**

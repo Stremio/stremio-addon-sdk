@@ -203,6 +203,35 @@ tape('extra is parsed without the query string', function(t) {
 		})
 })
 
+tape('skips handler receives duration and videoSize extras', function(t) {
+	const skips = [
+		{ type: 'recap', start: 0, end: 62000 },
+		{ type: 'intro', start: 95500, end: 185500 },
+		{ type: 'outro', start: 2541000 },
+	]
+	const addon = new addonBuilder(Object.assign({}, manifest, { resources: ['stream', 'skips'], types: ['movie', 'series'] }))
+		.defineCatalogHandler(() => Promise.resolve({ metas: [] }))
+		.defineStreamHandler(() => Promise.resolve({ streams: [] }))
+		.defineSkipsHandler(function(args) {
+			t.equal(args.type, 'series', 'args.type is right')
+			t.equal(args.id, 'tt0898266:9:17', 'args.id is right')
+			t.deepEqual(args.extra, { duration: '2700000', videoSize: '1073741824' }, 'args.extra is right')
+			return Promise.resolve({ skips, cacheMaxAge: 86400 })
+		})
+	serveHTTP(addon.getInterface(), { port: 0 }).then(function(h) {
+		request(h.server)
+			.get('/skips/series/tt0898266:9:17/duration=2700000&videoSize=1073741824.json')
+			.expect(200)
+			.end((err, res) => {
+				h.server.close()
+				t.error(err, 'request error')
+				t.deepEqual(res.body, { skips, cacheMaxAge: 86400 }, 'response has skips')
+				t.equal(res.headers['cache-control'], 'max-age=86400, public', 'skips are cacheable')
+				t.end()
+			})
+	})
+})
+
 tape('getInterface: handlers returning a plain value or throwing', function(t) {
 	const addonInterface = new addonBuilder(manifest)
 		.defineCatalogHandler(() => ({ metas: [] }))

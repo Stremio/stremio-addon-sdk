@@ -11,7 +11,7 @@ This allows Stremio or other similar applications to aggregate content seamlessl
 
 To define a minimal addon, you only need an HTTP server/endpoint serving a `/manifest.json` file and responding to resource requests at `/{resource}/{type}/{id}.json`.
 
-Currently used resources are: `catalog`, `meta`, `stream`, `subtitles`, `player`, `library`.
+Currently used resources are: `catalog`, `meta`, `stream`, `subtitles`, `skips`, `player`, `library`.
 
 `/catalog/{type}/{id}.json` - catalogs of media items; `type` denotes the type, such as `movie`, `series`, `channel`, `tv`, and `id` denotes the catalog ID, which is custom and specified in your manifest, `id` is required as an addon can hold multiple catalogs
 
@@ -20,6 +20,8 @@ Currently used resources are: `catalog`, `meta`, `stream`, `subtitles`, `player`
 `/stream/{type}/{videoID}.json` - list of all streams for a particular item; `type` again denotes the type, and `videoID` is the video ID: a single metadata object may contain multiple videos, for example a YouTube channel or a TV series; for single-video items (such as movies), the video ID is equal to the item ID. For live TV (`type` `tv`), `videoID` is the **channel** id even when the meta object lists programmes in `videos`
 
 `/subtitles/{type}/{id}.json` - list of all subtitles for a particular item; `type` again denotes the type, the `id` in this case is the Open Subtitles file hash, while `extraArgs` (read below) is used for `videoID` (the ID of the particular item, as found in the catalog or a video ID) and `videoSize` (video file size in bytes)
+
+`/skips/{type}/{videoID}.json` - skippable segments (recap, intro, outro) of a particular video; `type` again denotes the type, `videoID` is the video ID, while `extraArgs` is used for `duration` (video duration in milliseconds) and `videoSize` (video file size in bytes), for example `/skips/{type}/{videoID}/duration={milliseconds}&videoSize={bytes}.json`
 
 The `player` and `library` resources are events: instead of providing data, the addon receives the user's activity, for example to sync it with a tracking service. Stremio sends each event once to every installed addon that declares the resource and matches its `types` and `idPrefixes`, and it does not use the response. Users must trust such addons with their watch activity.
 
@@ -197,6 +199,8 @@ This addon is so simple that it can actually be hosted statically on GitHub page
 [Stream](./api/responses/stream.md)
 
 [Subtitles](./api/responses/subtitles.md)
+
+[Skips](./api/responses/skips.md)
 
 
 ## Native EPG

@@ -1,4 +1,4 @@
-export type ShortManifestResource = "catalog" | "meta" | "stream" | "subtitles" | "addon_catalog" | "player" | "library";
+export type ShortManifestResource = "catalog" | "meta" | "stream" | "subtitles" | "skips" | "addon_catalog" | "player" | "library";
 export type Extra = "search" | "genre" | "skip" | "date";
 export type ContentType = "movie" | "series" | "channel" | "tv";
 
@@ -57,6 +57,21 @@ export type SubtitlesHandlerExtra = {
 };
 
 /**
+ * Extra properties for skips handlers
+ */
+export type SkipsHandlerExtra = {
+    /**
+     * Duration of the video in milliseconds, as a string
+     */
+    duration?: string;
+
+    /**
+     * Size of the video file in bytes, as a string
+     */
+    videoSize?: string;
+};
+
+/**
  * Extra properties for player handlers
  */
 export type PlayerHandlerExtra = {
@@ -97,6 +112,7 @@ export type LibraryHandlerExtra = {
 export type HandlerExtraMap = {
     catalog: CatalogHandlerExtra;
     subtitles: SubtitlesHandlerExtra;
+    skips: SkipsHandlerExtra;
     meta: DefaultHandlerExtra;
     stream: DefaultHandlerExtra;
     addon_catalog: DefaultHandlerExtra;
@@ -130,6 +146,7 @@ export type CatalogHandlerArgs<Config = DefaultConfig> = HandlerArgs<"catalog", 
 export type MetaHandlerArgs<Config = DefaultConfig> = HandlerArgs<"meta", Config, DefaultHandlerExtra>;
 export type StreamHandlerArgs<Config = DefaultConfig> = HandlerArgs<"stream", Config, DefaultHandlerExtra>;
 export type SubtitlesHandlerArgs<Config = DefaultConfig> = HandlerArgs<"subtitles", Config, SubtitlesHandlerExtra>;
+export type SkipsHandlerArgs<Config = DefaultConfig> = HandlerArgs<"skips", Config, SkipsHandlerExtra>;
 export type AddonCatalogHandlerArgs<Config = DefaultConfig> = HandlerArgs<"addon_catalog", Config, DefaultHandlerExtra>;
 export type PlayerHandlerArgs<Config = DefaultConfig> = HandlerArgs<"player", Config, PlayerHandlerExtra>;
 export type LibraryHandlerArgs<Config = DefaultConfig> = HandlerArgs<"library", Config, LibraryHandlerExtra>;
@@ -628,6 +645,24 @@ export interface Subtitle {
 }
 
 /**
+ * Skippable segment of a video, times in milliseconds.
+ */
+export type Skip = {
+    type: "recap" | "intro";
+    start: number;
+    end: number;
+} | {
+    type: "outro";
+    start: number;
+    /**
+     * Omit to skip to the end of the video.
+     */
+    end?: number;
+};
+
+export type SkipType = Skip["type"];
+
+/**
  * The addon description and capabilities.
  *
  * The first thing to define for your addon is the manifest, which describes it's name, purpose and some technical details.
@@ -654,7 +689,7 @@ export interface Manifest {
      *
      * Example #1: [{"name": "stream", "types": ["movie"], "idPrefixes": ["tt"]}]
      *
-     * Example #2: ["catalog", "meta", "stream", "subtitles", "addon_catalog"]
+     * Example #2: ["catalog", "meta", "stream", "subtitles", "skips", "addon_catalog"]
      */
     resources: Array<ShortManifestResource | FullManifestResource>;
     /**
