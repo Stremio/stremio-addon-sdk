@@ -7,6 +7,7 @@ Stremio addons require hosting in order to be published. You will need a NodeJS 
 We recommend:
 
 - [Beamup](./beamup.md) - free
+- [Fly.io](./fly.md)
 - [Heroku](https://www.heroku.com) - [free with some restrictions](https://www.heroku.com/pricing)
 - [Fleek](https://fleek.co/) - [free with some restricitions](https://fleek.co/pricing/)
 - [Glitch](https://glitch.com/) - [free with some restrictions](https://glitch.com/help/restrictions/)
