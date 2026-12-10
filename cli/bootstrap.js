@@ -59,6 +59,7 @@ async function createAddon() {
 				{name: 'stream'},
 				{name: 'meta'},
 				{name: 'subtitles'},
+				{name: 'skips'},
 				{name: 'player'},
 				{name: 'library'},
 			],
@@ -212,6 +213,14 @@ builder.defineSubtitlesHandler(({type, id, extra}) => {
 })
 `
 
+const skipsTmpl = () => `
+builder.defineSkipsHandler(({type, id, extra}) => {
+	console.log("request for skips: "+type+" "+id)
+	// Docs: https://github.com/Stremio/stremio-addon-sdk/blob/master/docs/api/requests/defineSkipsHandler.md
+	return Promise.resolve({ skips: [] })
+})
+`
+
 const playerTmpl = () => `
 builder.definePlayerHandler(({type, id, extra}) => {
 	console.log("request for player: "+type+" "+id+" "+extra)
@@ -238,6 +247,7 @@ function genAddonJS(manifest, resources, types) {
 		.concat(resources.includes('meta') ? [metaTmpl()] : [])
 		.concat(resources.includes('stream') ? [types.includes('movie') ? streamsMovieTmpl() : streamsTmpl()] : [])
 		.concat(resources.includes('subtitles') ? [subtitlesTmpl()] : [])
+		.concat(resources.includes('skips') ? [skipsTmpl()] : [])
 		.concat(resources.includes('player') ? [playerTmpl()] : [])
 		.concat(resources.includes('library') ? [libraryTmpl()] : [])
 		.concat(footerTmpl())
