@@ -136,6 +136,7 @@ builder.defineCatalogHandler(function(args) {
 			metasDetailed: page.map(function(channel) {
 				return channelMeta(channel, date)
 			}),
+			metas: page.map(channelPreview),
 			cacheMaxAge: 300
 		})
 	}
