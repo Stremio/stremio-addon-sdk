@@ -203,6 +203,17 @@ tape('extra is parsed without the query string', function(t) {
 		})
 })
 
+tape('extra survives a trailing slash after .json', function(t) {
+	request(addonServer)
+		.get('/stream/channel/11/search=rock%26roll&skip=10.json/?ts=123')
+		.expect(200)
+		.end((err, res) => {
+			t.error(err, 'request error')
+			t.deepEqual(res.body.args.extra, { search: 'rock&roll', skip: '10' }, 'preserves encoded values and separate parameters')
+			t.end()
+		})
+})
+
 tape('getInterface: handlers returning a plain value or throwing', function(t) {
 	const addonInterface = new addonBuilder(manifest)
 		.defineCatalogHandler(() => ({ metas: [] }))

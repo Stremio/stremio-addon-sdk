@@ -67,7 +67,7 @@ function getRouter({ manifest , get }) {
 		// and breaks dividing querystring parameters with `&`, in case `&` is one of the
 		// encoded characters of a parameter value; the query string is dropped so it
 		// doesn't end up in the last extra value
-		const extra = req.params.extra ? qs.parse(req.url.split('?')[0].split('/').pop().slice(0, -5)) : {}
+		const extra = req.params.extra ? qs.parse(req.url.split('?')[0].replace(/\.json\/?$/i, '').split('/').pop()) : {}
 		if ((config || '').length) {
 			try {
 				config = JSON.parse(config)
