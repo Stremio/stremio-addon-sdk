@@ -499,6 +499,11 @@ export interface MetaVideo {
     imdbId?: string;
 }
 
+export type StreamBadge =
+    | { image: string; icon?: undefined; label?: string }
+    | { icon: string; image?: undefined; label?: string }
+    | { label: string; image?: undefined; icon?: undefined };
+
 /**
  * Tells Stremio how to obtain the media content.
  *
@@ -549,6 +554,7 @@ export interface Stream {
      * Usually used for stream quality.
      */
     name?: string;
+    badges?: StreamBadge[];
     /**
      * Array of Subtitle objects representing subtitles for this stream.
      */
