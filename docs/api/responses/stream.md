@@ -26,6 +26,8 @@ Used as a response for [`defineStreamHandler`](../requests/defineStreamHandler.m
 
 - ``description`` - _optional_ - string, description of the stream (previously `stream.title`)
 
+- ``badges`` - _optional_ - array of [badge objects](#badge-objects) in display order
+
 - ``subtitles`` - _optional_ - array of [``Subtitle objects``](./subtitles.md) representing subtitles for this stream
 
 - ``sources`` - _optional_ - array of strings, represents a list of torrent tracker URLs and DHT network nodes. This attribute can be used to provide additional peer discovery options when `infoHash` is also specified, but it is not required. If used, each element can be a tracker URL (`tracker:<protocol>://<host>:<port>`) where `<protocol>` can be either `http` or `udp`. A DHT node (`dht:<node_id/info_hash>`) can also be included.
@@ -39,6 +41,29 @@ Used as a response for [`defineStreamHandler`](../requests/defineStreamHandler.m
     - `videoHash`: - string, the calculated [OpenSubtitles hash](http://trac.opensubtitles.org/projects/opensubtitles/wiki/HashSourceCodes) of the video, this will be used when the streaming server is not connected (so the hash cannot be calculated locally), this value is passed to subtitle addons to identify correct subtitles
     - `videoSize`: - number, size of the video file in bytes, this value is passed to the subtitle addons to identify correct subtitles
     - `filename`: - string, filename of the video file, although optional, it is highly recommended to set it when using `stream.url` (when possible) in order to identify correct subtitles (addon sdk will show a warning if it is not set in this case), this value is passed to the subtitle addons to identify correct subtitles
+
+### Badge Objects
+
+Each badge must include at least one of `image`, `icon` or `label`. The `image` and `icon` fields are mutually exclusive.
+
+- `image` - string, URL of the complete badge artwork
+- `icon` - string, URL of a small icon shown in a square badge on its own or alongside the label
+- `label` - string, text shown on its own or next to an icon. With `image`, the label serves as alternative text.
+
+If the artwork fails to load, clients should show the label if present or hide that badge.
+
+```json
+{
+  "url": "https://orbit.example/film.mp4",
+  "badges": [
+    { "image": "https://orbit.example/images/4k.webp" },
+    { "icon": "https://orbit.example/icons/instant.webp" },
+    { "label": "12.4 GB" },
+    { "icon": "https://orbit.example/icons/audio.webp", "label": "Dual audio" },
+    { "image": "https://orbit.example/images/commentary.webp", "label": "Commentary" }
+  ]
+}
+```
 
 ### Source Objects
 
