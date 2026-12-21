@@ -8,7 +8,9 @@ This method handles stream requests.
 
 ### Returns:
 
-A promise resolving to an an object containing `{ streams: [] }` with an array of [Stream Objects](../responses/stream.md). The streams should be ordered from highest to lowest quality
+A promise resolving to an object containing `{ streams: [] }` with an array of [Stream Objects](../responses/stream.md). The streams should be ordered from highest to lowest quality.
+
+Each stream can include [badges](../responses/stream.md#badge-objects) to highlight details such as resolution, file size or audio options.
 
 The resolving object can also include the following cache related properties:
 

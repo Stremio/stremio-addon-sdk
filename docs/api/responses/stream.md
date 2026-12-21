@@ -44,6 +44,10 @@ Used as a response for [`defineStreamHandler`](../requests/defineStreamHandler.m
 
 ### Badge Objects
 
+A badge is a small label, icon or image that a client can show alongside a stream's name or description. Badges help viewers compare streams for the same video. For example, one stream might show `4K` and `Dual audio`, while another shows `1080p` and `Stereo`.
+
+Your addon supplies the text and artwork URLs for each stream. Badges are for display only and do not affect playback.
+
 Each badge must include at least one of `image`, `icon` or `label`. The `image` and `icon` fields are mutually exclusive.
 
 - `image` - string, URL of the complete badge artwork
@@ -54,6 +58,7 @@ If the artwork fails to load, clients should show the label if present or hide t
 
 ```json
 {
+  "name": "Theatrical cut",
   "url": "https://orbit.example/film.mp4",
   "badges": [
     { "image": "https://orbit.example/images/4k.webp" },
